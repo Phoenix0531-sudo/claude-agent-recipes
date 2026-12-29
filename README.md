@@ -61,6 +61,7 @@ Tests use saved responses in each recipe's `fixtures/` folder, so they run witho
 | 042 | [Answer several tool calls in one turn](./recipes/042-parallel-tool-calls/) | All results in one user message  |
 | 043 | [Classify many short texts in one request](./recipes/043-classify-many/)    | One request, every id checked    |
 | 044 | [Read a receipt photo as JSON](./recipes/044-receipt-photo/)                | Image in, totals checked         |
+| 045 | [Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/)             | Merge rankings, send top chunks  |
 
 ### By topic
 
@@ -88,7 +89,8 @@ Each recipe is listed once, under the area it is mostly about.
   [023 Citations from the API](./recipes/023-api-citations/),
   [030 Rewrite the question](./recipes/030-rewrite-query/),
   [034 Rerank chunks](./recipes/034-rerank-chunks/),
-  [041 Say "not in the documents" instead of guessing](./recipes/041-not-found/)
+  [041 Say "not in the documents" instead of guessing](./recipes/041-not-found/),
+  [045 Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/)
 - **Agents:** [016 Support agent](./recipes/016-support-agent/),
   [026 Ask the user a question](./recipes/026-ask-user/),
   [040 Plan the steps, then run them](./recipes/040-plan-and-run/)

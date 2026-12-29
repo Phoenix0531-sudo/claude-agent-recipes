@@ -164,6 +164,24 @@ update a fixture after a live run, copy the parts the test needs and keep the fi
 
 To run only one recipe's tests: `pnpm test recipes/<folder>`.
 
+### Troubleshooting
+
+The first problems people hit on a live run, and the fix for each:
+
+- **`Could not resolve authentication method`**: `ANTHROPIC_API_KEY` is not set in this shell.
+  Export it, or put it in front of the command as above.
+- **`401 authentication_error`**: the key is wrong, revoked or has a stray space. Copy it again
+  from the Console.
+- **`404 not_found_error` naming a model**: your account cannot use the model in `CLAUDE_MODEL`
+  (or the default `MODEL`). Set `CLAUDE_MODEL` to a model id your account has.
+- **`429 rate_limit_error`**: too many requests or tokens for your limits. Wait and run it again;
+  [020 · Retry with backoff](./recipes/020-retry-backoff/) shows how to honour `retry-after`.
+- **`529 overloaded_error`**: the API is busy for everyone. Try again shortly;
+  [032 · Tell API errors apart](./recipes/032-api-errors/) shows which errors are worth a retry.
+- **The command finishes and prints nothing**: the run block at the end of `index.ts` did not
+  run. Check that it uses `isMain(import.meta.url)` and that you started that file itself, not
+  one that imports it.
+
 ## Layout
 
 ```

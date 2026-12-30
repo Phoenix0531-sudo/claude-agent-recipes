@@ -46,9 +46,13 @@ export async function answerWithFusion(
 if (isMain(import.meta.url)) {
   const client = fakeClient([loadFixture(new URL("./fixtures/answer.json", import.meta.url))]);
   const pickup = { id: "pickup", text: "Collect holds at the front desk." };
-  const lists = [
-    [{ id: "hours", text: "The desk closes at 6 pm." }, pickup],
-    [{ id: "parking", text: "Parking is free on Sundays." }, pickup],
-  ];
-  console.log(await answerWithFusion(client, "Where can I collect my hold?", lists, 2));
+  const keywordResults = [{ id: "hours", text: "The desk closes at 6 pm." }, pickup];
+  const semanticResults = [{ id: "parking", text: "Parking is free on Sundays." }, pickup];
+  const rankings = [keywordResults, semanticResults];
+  const top = 2;
+  const question = "Where can I collect my hold?";
+  console.log(question);
+  console.table(fuseRankings(rankings).slice(0, top));
+  const answer = await answerWithFusion(client, question, rankings, top);
+  console.log(answer);
 }

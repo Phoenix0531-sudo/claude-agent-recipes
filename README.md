@@ -62,6 +62,9 @@ Tests use saved responses in each recipe's `fixtures/` folder, so they run witho
 | 043 | [Classify many short texts in one request](./recipes/043-classify-many/)    | One request, every id checked    |
 | 044 | [Read a receipt photo as JSON](./recipes/044-receipt-photo/)                | Image in, totals checked         |
 | 045 | [Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/)             | Merge rankings, send top chunks  |
+| 046 | [Cache a growing conversation](./recipes/046-cache-chat/)                   | One breakpoint, moved each turn  |
+| 047 | [Measure how consistent an answer is](./recipes/047-answer-consistency/)    | Ask N times, share that agrees   |
+| 048 | [Let an agent keep notes](./recipes/048-memory-notes/)                      | Memory as save and read tools    |
 
 ### By topic
 
@@ -93,13 +96,16 @@ Each recipe is listed once, under the area it is mostly about.
   [045 Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/)
 - **Agents:** [016 Support agent](./recipes/016-support-agent/),
   [026 Ask the user a question](./recipes/026-ask-user/),
-  [040 Plan the steps, then run them](./recipes/040-plan-and-run/)
+  [040 Plan the steps, then run them](./recipes/040-plan-and-run/),
+  [048 Let an agent keep notes](./recipes/048-memory-notes/)
 - **Caching and cost:** [005 Token usage and cost](./recipes/005-token-usage-cost/),
   [017 Prompt caching](./recipes/017-prompt-caching/),
-  [028 Stop an agent at a cost budget](./recipes/028-cost-budget/)
+  [028 Stop an agent at a cost budget](./recipes/028-cost-budget/),
+  [046 Cache a growing conversation](./recipes/046-cache-chat/)
 - **Evals:** [018 Eval harness](./recipes/018-eval-harness/),
   [022 Grade an answer](./recipes/022-grade-answer/),
-  [036 Compare two answers pairwise](./recipes/036-pairwise-compare/)
+  [036 Compare two answers pairwise](./recipes/036-pairwise-compare/),
+  [047 Measure how consistent an answer is](./recipes/047-answer-consistency/)
 - **Documents and vision:** [019 Ask questions about a PDF](./recipes/019-pdf-questions/),
   [021 Write alt text for an image](./recipes/021-image-alt-text/),
   [027 Compare two images](./recipes/027-compare-images/),
@@ -161,6 +167,24 @@ path has a space or a non-ASCII character, where comparing `import.meta.url` wit
 update a fixture after a live run, copy the parts the test needs and keep the file minimal.
 
 To run only one recipe's tests: `pnpm test recipes/<folder>`.
+
+### Troubleshooting
+
+The first problems people hit on a live run, and the fix for each:
+
+- **`Could not resolve authentication method`**: `ANTHROPIC_API_KEY` is not set in this shell.
+  Export it, or put it in front of the command as above.
+- **`401 authentication_error`**: the key is wrong, revoked or has a stray space. Copy it again
+  from the Console.
+- **`404 not_found_error` naming a model**: your account cannot use the model in `CLAUDE_MODEL`
+  (or the default `MODEL`). Set `CLAUDE_MODEL` to a model id your account has.
+- **`429 rate_limit_error`**: too many requests or tokens for your limits. Wait and run it again;
+  [020 · Retry with backoff](./recipes/020-retry-backoff/) shows how to honour `retry-after`.
+- **`529 overloaded_error`**: the API is busy for everyone. Try again shortly;
+  [032 · Tell API errors apart](./recipes/032-api-errors/) shows which errors are worth a retry.
+- **The command finishes and prints nothing**: the run block at the end of `index.ts` did not
+  run. Check that it uses `isMain(import.meta.url)` and that you started that file itself, not
+  one that imports it.
 
 ## Layout
 

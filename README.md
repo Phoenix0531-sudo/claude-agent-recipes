@@ -65,6 +65,18 @@ Tests use saved responses in each recipe's `fixtures/` folder, so they run witho
 | 046 | [Cache a growing conversation](./recipes/046-cache-chat/)                   | One breakpoint, moved each turn  |
 | 047 | [Measure how consistent an answer is](./recipes/047-answer-consistency/)    | Ask N times, share that agrees   |
 | 048 | [Let an agent keep notes](./recipes/048-memory-notes/)                      | Memory as save and read tools    |
+| 049 | [Keep thinking blocks across a tool call](./recipes/049-thinking-tools/)    | Send thinking back unchanged     |
+| 050 | [Compare two system prompts](./recipes/050-compare-prompts/)                | Pass counts and disagreements    |
+| 051 | [Read the numbers from a chart image](./recipes/051-chart-numbers/)         | Bars checked, problems listed    |
+| 052 | [Return an image from a tool](./recipes/052-tool-image/)                    | Tool result is [image, text]     |
+| 053 | [Reuse answers for repeated prompts](./recipes/053-response-cache/)         | Same request, one API call       |
+| 054 | [Replace old chat turns with a summary](./recipes/054-summarize-history/)   | Keep early facts, fewer messages |
+| 055 | [Route to the right specialist prompt](./recipes/055-route-request/)        | One-word route, `other` fallback |
+| 056 | [Page through search results](./recipes/056-paged-search/)                  | Cursor in, page limit stops it   |
+| 057 | [Ask before running a risky tool](./recipes/057-approve-risky-tool/)        | Risky tools wait for a yes       |
+| 058 | [List what changed between two versions](./recipes/058-document-changes/)   | Quotes checked against each text |
+| 059 | [Generate eval cases from a short spec](./recipes/059-generate-eval-cases/) | N cases asked, drops reported    |
+| 060 | [Treat retrieved text as data](./recipes/060-untrusted-documents/)          | Documents tagged, tags escaped   |
 
 ### By topic
 
@@ -74,6 +86,7 @@ Each recipe is listed once, under the area it is mostly about.
   [002 System prompt](./recipes/002-system-prompt/),
   [003 Multi-turn chat](./recipes/003-multi-turn-chat/),
   [035 Trim chat history to a token budget](./recipes/035-trim-history/),
+  [054 Replace old chat turns with a summary](./recipes/054-summarize-history/),
   [004 Handle max_tokens truncation](./recipes/004-max-tokens-truncation/),
   [029 Stop at a stop sequence](./recipes/029-stop-sequences/)
 - **Tool use:** [006 Weather tool](./recipes/006-weather-tool/),
@@ -81,7 +94,10 @@ Each recipe is listed once, under the area it is mostly about.
   [008 Several tools](./recipes/008-several-tools/),
   [009 Failing tool](./recipes/009-failing-tool/), [010 Forced tool](./recipes/010-forced-tool/),
   [024 Use the tools of an MCP server](./recipes/024-mcp-tools/),
-  [042 Answer several tool calls in one turn](./recipes/042-parallel-tool-calls/)
+  [042 Answer several tool calls in one turn](./recipes/042-parallel-tool-calls/),
+  [049 Keep thinking blocks across a tool call](./recipes/049-thinking-tools/),
+  [052 Return an image from a tool](./recipes/052-tool-image/),
+  [056 Page through search results](./recipes/056-paged-search/)
 - **Structured output:** [011 Invoice JSON](./recipes/011-invoice-json/),
   [012 Ticket classifier](./recipes/012-ticket-classifier/),
   [033 Retry invalid JSON](./recipes/033-json-retry/),
@@ -93,25 +109,33 @@ Each recipe is listed once, under the area it is mostly about.
   [030 Rewrite the question](./recipes/030-rewrite-query/),
   [034 Rerank chunks](./recipes/034-rerank-chunks/),
   [041 Say "not in the documents" instead of guessing](./recipes/041-not-found/),
-  [045 Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/)
+  [045 Reciprocal rank fusion](./recipes/045-reciprocal-rank-fusion/),
+  [060 Treat retrieved text as data, not instructions](./recipes/060-untrusted-documents/)
 - **Agents:** [016 Support agent](./recipes/016-support-agent/),
   [026 Ask the user a question](./recipes/026-ask-user/),
   [040 Plan the steps, then run them](./recipes/040-plan-and-run/),
-  [048 Let an agent keep notes](./recipes/048-memory-notes/)
+  [048 Let an agent keep notes](./recipes/048-memory-notes/),
+  [055 Route to the right specialist prompt](./recipes/055-route-request/),
+  [057 Ask before running a risky tool](./recipes/057-approve-risky-tool/)
 - **Caching and cost:** [005 Token usage and cost](./recipes/005-token-usage-cost/),
   [017 Prompt caching](./recipes/017-prompt-caching/),
   [028 Stop an agent at a cost budget](./recipes/028-cost-budget/),
-  [046 Cache a growing conversation](./recipes/046-cache-chat/)
+  [046 Cache a growing conversation](./recipes/046-cache-chat/),
+  [053 Reuse answers for repeated prompts](./recipes/053-response-cache/)
 - **Evals:** [018 Eval harness](./recipes/018-eval-harness/),
   [022 Grade an answer](./recipes/022-grade-answer/),
   [036 Compare two answers pairwise](./recipes/036-pairwise-compare/),
-  [047 Measure how consistent an answer is](./recipes/047-answer-consistency/)
+  [047 Measure how consistent an answer is](./recipes/047-answer-consistency/),
+  [050 Compare two system prompts](./recipes/050-compare-prompts/),
+  [059 Generate eval cases from a short spec](./recipes/059-generate-eval-cases/)
 - **Documents and vision:** [019 Ask questions about a PDF](./recipes/019-pdf-questions/),
   [021 Write alt text for an image](./recipes/021-image-alt-text/),
   [027 Compare two images](./recipes/027-compare-images/),
   [031 Summarize in two steps](./recipes/031-two-step-summary/),
   [039 Extract a table from a PDF as CSV](./recipes/039-pdf-table-csv/),
-  [044 Read a receipt photo as JSON](./recipes/044-receipt-photo/)
+  [044 Read a receipt photo as JSON](./recipes/044-receipt-photo/),
+  [051 Read the numbers from a chart image](./recipes/051-chart-numbers/),
+  [058 List what changed between two versions of a document](./recipes/058-document-changes/)
 - **Errors and scale:** [020 Retry with backoff](./recipes/020-retry-backoff/),
   [025 Run many prompts at once](./recipes/025-concurrency-limit/),
   [032 Tell API errors apart](./recipes/032-api-errors/),
@@ -126,9 +150,11 @@ client comes from `createClient()` in `shared/client.ts`; tests pass a fake one 
 - **Fixtures.** Each recipe's `fixtures/` folder holds saved responses as JSON, hand-written in the
   real Messages API response shape (`id`, `type`, `role`, `model`, `content`, `stop_reason`,
   `usage`). Ids look like `msg_fixture_<NNN>_<n>`. `loadFixture()` reads one file into an
-  `Anthropic.Message`. `shared/fixtures.test.ts` checks every message fixture against that shape
-  (ids, `role`, `stop_reason`, `stop_sequence`, token counts), so a typo in one fails `pnpm test`
-  and names the file and the field.
+  `Anthropic.Message`; in a new test, `const fixture = fixtureLoader(import.meta.url);` gives a
+  `fixture("name")` that reads `fixtures/name.json` next to the test file and names the full
+  path when the file is missing. `shared/fixtures.test.ts` checks every message fixture against
+  that shape (ids, `role`, `stop_reason`, `stop_sequence`, token counts), so a typo in one fails
+  `pnpm test` and names the file and the field.
 - **`fakeClient`.** `fakeClient([first, second])` in `shared/fake-client.ts` returns the saved
   responses in order, one per `messages.create` call, and records every request in
   `client.requests`. If the recipe makes more calls than there are responses, it throws, so an
